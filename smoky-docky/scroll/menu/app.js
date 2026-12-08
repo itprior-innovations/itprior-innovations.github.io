@@ -27,7 +27,7 @@ M.forEach(function(c){
   var h='<h2>'+c.title+'</h2>'+(c.blurb?'<p class="bl">'+c.blurb+'</p>':'')+'<div class="items">';
   c.items.forEach(function(it,i){
     h+='<div class="it'+(it.img?'':' noimg')+'" role="button" tabindex="0" data-c="'+c.id+'" data-i="'+i+'">'+
-      (it.img?'<span class="im"><img loading="eager" decoding="async" src="'+it.img+'?v=15" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+(it.hp?'<span class="hp">HIGH PROTEIN</span>':'')+'</span>':'')+
+      (it.img?'<span class="im"><img loading="eager" decoding="async" src="'+it.img+'?v=16" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+(it.hp?'<span class="hp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/></svg>HIGH PROTEIN</span>':'')+'</span>':'')+
       '<span class="tx"><div class="nr"><div class="nm">'+vicon(it)+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></div>'+(it.d?'<div class="ds">'+it.d+'</div>':'')+'</span>'+
       '<button class="hb" aria-label="Add to my picks">'+heart+'</button></div>';
   });
@@ -43,13 +43,13 @@ function paint(){
 }
 function toggle(it){if(picks[it.n])delete picks[it.n];else picks[it.n]={q:1,p:it.p};paint()}
 list.addEventListener('click',function(e){var f=find(e);if(!f)return;if(e.target.closest('.hb')){toggle(f.it);return}openDish(f.c,f.it)});
-function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=15" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=it.d||c.blurb;$('#dPrice').textContent=fx(num(it.p));$('#dish').hidden=false;$('#bg').hidden=false;paint()}
+function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=16" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=it.d||c.blurb;$('#dPrice').textContent=fx(num(it.p));$('#dish').hidden=false;$('#bg').hidden=false;paint()}
 $('#dHeart').addEventListener('click',function(){toggle(cur)});
 function closeAll(){$('#dish').hidden=true;$('#drawer').hidden=true;$('#bg').hidden=true;cur=null}
 document.addEventListener('click',function(e){var w=e.target.closest('#waSend');if(w){e.preventDefault();var u=w.getAttribute('href');if(u&&u!=='#'){var a=window.open(u,'_blank');if(!a)location.href=u}return}if(e.target.closest('[data-close]')||e.target.id==='bg')closeAll()});
 addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
 function findIt(k){for(var ci=0;ci<MENU.length;ci++){var f=MENU[ci].items.find(function(x){return x.n===k});if(f)return f}return null}
-function drawer(){var ul=$('#pl');ul.innerHTML='';var t=0;Object.keys(picks).forEach(function(k){var p=picks[k];t+=p.q*num(p.p);var li=document.createElement('li');var _it=findIt(k),_th=_it&&_it.img?'<span class="th"><img src="'+_it.img+'?v=15" alt="" loading="eager">'+vmark(_it)+'</span>':'';li.innerHTML=_th+'<span class="n">'+k+'</span><span class="q"><button data-k="'+k+'" data-d="-1" aria-label="Less">&minus;</button><b>'+p.q+'</b><button data-k="'+k+'" data-d="1" aria-label="More">+</button></span><em>'+fx(p.q*num(p.p))+'</em>';ul.appendChild(li)});$('#tot').textContent=dual(t);
+function drawer(){var ul=$('#pl');ul.innerHTML='';var t=0;Object.keys(picks).forEach(function(k){var p=picks[k];t+=p.q*num(p.p);var li=document.createElement('li');var _it=findIt(k),_th=_it&&_it.img?'<span class="th"><img src="'+_it.img+'?v=16" alt="" loading="eager">'+vmark(_it)+'</span>':'';li.innerHTML=_th+'<span class="n">'+k+'</span><span class="q"><button data-k="'+k+'" data-d="-1" aria-label="Less">&minus;</button><b>'+p.q+'</b><button data-k="'+k+'" data-d="1" aria-label="More">+</button></span><em>'+fx(p.q*num(p.p))+'</em>';ul.appendChild(li)});$('#tot').textContent=dual(t);
   var lines=['Hi Smoky Docky! My picks:'];Object.keys(picks).forEach(function(k){var p=picks[k];lines.push('- '+p.q+' x '+k+' ('+money(p.q*num(p.p))+')')});
   lines.push('Total: '+money(t));lines.push('(sent from the Smoky Docky QR menu demo)');
   $('#waSend').href='https://wa.me/919876543210?text='+encodeURIComponent(lines.join('\n'));paint()}
