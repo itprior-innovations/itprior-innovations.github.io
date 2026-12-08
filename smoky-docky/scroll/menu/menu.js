@@ -112,16 +112,16 @@ window.MENU=[
     "img": "assets/img/real/veg_shawarma.webp",
     "v": 1,
     "d": "Seasonal vegetables rolled in a traditional rumali roti",
-    "hp": true
-   },
+    "hp": true,
+    "hf": true},
    {
     "n": "Falafel Shawarma",
     "p": "₹156",
     "star": false,
     "img": "assets/img/gen/falafel_shawarma.webp",
     "v": 1,
-    "d": "Seasonal vegetables and falafel cubes rolled in a traditional rumali roti with in house special sauce"
-   },
+    "d": "Seasonal vegetables and falafel cubes rolled in a traditional rumali roti with in house special sauce",
+    "hf": true},
    {
     "n": "Panner Shawarma",
     "p": "₹167",
@@ -144,16 +144,16 @@ window.MENU=[
     "star": true,
     "img": "assets/img/gen/veg_salad.webp",
     "v": 1,
-    "d": "Vibrant and substantial veggie salad loaded with fibre, folate, iron, and vitamins"
-   },
+    "d": "Vibrant and substantial veggie salad loaded with fibre, folate, iron, and vitamins",
+    "hf": true},
    {
     "n": "Chicken Salad",
     "p": "₹209",
     "star": false,
     "img": "assets/img/gen/chicken_salad.webp",
     "v": 0,
-    "d": "No-fuss, mediweek salad that's high in protein and big on flavour"
-   }
+    "d": "No-fuss, mediweek salad that's high in protein and big on flavour",
+    "hf": true}
   ]
  },
  {
@@ -218,8 +218,8 @@ window.MENU=[
     "star": false,
     "img": "assets/img/gen/veg_ufo_burger.webp",
     "v": 1,
-    "d": "Juicy veg patty with home made mayonnaise, cheese, vegetables and signature sauces"
-   },
+    "d": "Juicy veg patty with home made mayonnaise, cheese, vegetables and signature sauces",
+    "hf": true},
    {
     "n": "Panner UFO Burger",
     "p": "₹149",
@@ -234,8 +234,8 @@ window.MENU=[
     "star": false,
     "img": "assets/img/gen/falafel_ufo_burger.webp",
     "v": 1,
-    "d": "Juicy falafel patty with home made veg mayonnaise, cheese, vegetables and our signature sauces"
-   }
+    "d": "Juicy falafel patty with home made veg mayonnaise, cheese, vegetables and our signature sauces",
+    "hf": true}
   ]
  },
  {
@@ -266,8 +266,8 @@ window.MENU=[
     "star": false,
     "img": "assets/img/gen/falafel_rice_bowl.webp",
     "v": 1,
-    "d": "Fresh cilantro rice with cucumber, lettuce, capsicum, onions and flavourful falafel cubes"
-   },
+    "d": "Fresh cilantro rice with cucumber, lettuce, capsicum, onions and flavourful falafel cubes",
+    "hf": true},
    {
     "n": "Panner Rice Bowl",
     "p": "₹189",
