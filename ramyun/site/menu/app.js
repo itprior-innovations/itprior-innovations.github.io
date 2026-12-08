@@ -25,7 +25,7 @@ M.forEach(function(c){
   c.items.forEach(function(it,i){
     h+='<div class="it'+(it.img?'':' noimg')+'" role="button" tabindex="0" data-c="'+c.id+'" data-i="'+i+'">'+
       (it.img?'<span class="im"><img loading="eager" decoding="async" src="'+it.img+'?v=14" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+'</span>':'')+
-      '<span class="tx"><div class="nm">'+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></span>'+
+      '<span class="tx"><div class="nr"><div class="nm">'+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></div>'+(it.d?'<div class="ds">'+it.d+'</div>':'')+'</span>'+
       '<button class="hb" aria-label="Add to my picks">'+heart+'</button></div>';
   });
   h+='</div>'+(c.note?'<p class="note">'+c.note+'</p>':'');
@@ -40,7 +40,7 @@ function paint(){
 }
 function toggle(it){if(picks[it.n])delete picks[it.n];else picks[it.n]={q:1,p:it.p};paint()}
 list.addEventListener('click',function(e){var f=find(e);if(!f)return;if(e.target.closest('.hb')){toggle(f.it);return}openDish(f.c,f.it)});
-function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=14" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=c.blurb;$('#dPrice').textContent=fx(num(it.p));$('#dish').hidden=false;$('#bg').hidden=false;paint()}
+function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=14" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=it.d||c.blurb;$('#dPrice').textContent=fx(num(it.p));$('#dish').hidden=false;$('#bg').hidden=false;paint()}
 $('#dHeart').addEventListener('click',function(){toggle(cur)});
 function closeAll(){$('#dish').hidden=true;$('#drawer').hidden=true;$('#bg').hidden=true;cur=null}
 document.addEventListener('click',function(e){var w=e.target.closest('#waSend');if(w){e.preventDefault();var u=w.getAttribute('href');if(u&&u!=='#'){var a=window.open(u,'_blank');if(!a)location.href=u}return}if(e.target.closest('[data-close]')||e.target.id==='bg')closeAll()});
