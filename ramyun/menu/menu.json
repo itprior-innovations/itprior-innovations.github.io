@@ -1,0 +1,188 @@
+[
+ {
+  "id": "m-korean",
+  "title": "KOREAN FUSION RAMEN",
+  "blurb": "Korean fire: gochujang heat, slow broth, springy noodles.",
+  "note": "RAMEN ADD-ONS — Egg ₹49 · Chicken ₹49 · Fish ₹59 · Prawns ₹99 · Crab ₹99 · Udon noodles ₹39 · Buckwheat noodles ₹49",
+  "items": [
+   {
+    "n": "Korean Spicy Ramen",
+    "p": "₹249",
+    "star": true,
+    "img": "assets/img/gen/korean_spicy_ramen.webp"
+   },
+   {
+    "n": "Kimchi Ramen",
+    "p": "₹349",
+    "star": true,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-japanese",
+  "title": "JAPANESE FUSION RAMEN",
+  "blurb": "Japanese craft: shoyu, miso and butter over a deep, long-simmered broth.",
+  "note": "",
+  "items": [
+   {
+    "n": "Cheese Miso Ramen",
+    "p": "₹339",
+    "star": true,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-indo",
+  "title": "INDO FUSION RAMEN",
+  "blurb": "Indo comfort: makhani richness and masala spice in a ramen bowl.",
+  "note": "",
+  "items": [
+   {
+    "n": "Cheddar Makhani Ramen",
+    "p": "₹349",
+    "star": true,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-chinese",
+  "title": "CHINESE FUSION RAMEN",
+  "blurb": "Chinese wok: Sichuan heat and soya garlic, tossed hot.",
+  "note": "",
+  "items": [
+   {
+    "n": "Chili Garlic Ramen",
+    "p": "₹299",
+    "star": true,
+    "img": "assets/img/gen/chili_garlic_ramen.webp"
+   },
+   {
+    "n": "Sichuan Ramen",
+    "p": "₹299",
+    "star": false,
+    "img": null
+   },
+   {
+    "n": "Chili Bean Ramen",
+    "p": "₹299",
+    "star": false,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-thai",
+  "title": "THAI FUSION RAMEN",
+  "blurb": "Thai soul: basil, red curry and chilli, bright and fragrant.",
+  "note": "",
+  "items": [
+   {
+    "n": "Red Curry Ramen",
+    "p": "₹349",
+    "star": true,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-maggie",
+  "title": "MAGGIE",
+  "blurb": "Street-style Maggie, loaded and cooked to order.",
+  "note": "MAGGIE ADD-ONS — Chicken ₹49 · Prawns ₹99 · Crab ₹99",
+  "items": [
+   {
+    "n": "Seoul Cheese Pull Maggie",
+    "p": "₹179",
+    "star": true,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-bao",
+  "title": "OPEN BAO",
+  "blurb": "Soft open bao with a hot, generous filling.",
+  "note": "",
+  "items": [
+   {
+    "n": "Cheesy Veg Bao",
+    "p": "₹299",
+    "star": true,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-curries",
+  "title": "THAI CURRIES &amp; JASMINE RICE",
+  "blurb": "Thai curry combo with rice, made fresh.",
+  "note": "COMBO PRICES — Veg ₹379 · Chicken ₹399 · Prawns (6 pcs) ₹359 · Crab ₹399",
+  "items": []
+ },
+ {
+  "id": "m-corndog",
+  "title": "KOREAN CORNDOG",
+  "blurb": "Korean corndog, crisp outside, cheese pull inside.",
+  "note": "",
+  "items": [
+   {
+    "n": "Mozzarella Korean Corndog",
+    "p": "₹199",
+    "star": true,
+    "img": null
+   }
+  ]
+ },
+ {
+  "id": "m-soup",
+  "title": "SOUP",
+  "blurb": "A hot, comforting bowl of soup.",
+  "note": "VEG / CHICKEN",
+  "items": []
+ },
+ {
+  "id": "m-momo",
+  "title": "MOMO MENU",
+  "blurb": "Momos made to order, steamed or fried.",
+  "note": "VEG / CHICKEN — ALL PLATES CONTAIN 6 PIECES",
+  "items": []
+ },
+ {
+  "id": "m-dumpling",
+  "title": "DUMPLING ADD-ONS",
+  "blurb": "Dumplings, served hot with dip.",
+  "note": "",
+  "items": []
+ },
+ {
+  "id": "m-shakes",
+  "title": "SHAKES",
+  "blurb": "",
+  "note": "",
+  "items": []
+ },
+ {
+  "id": "m-coffee",
+  "title": "COLD COFFEE",
+  "blurb": "",
+  "note": "",
+  "items": []
+ },
+ {
+  "id": "m-matcha",
+  "title": "MATCHA DRINKS",
+  "blurb": "",
+  "note": "",
+  "items": []
+ },
+ {
+  "id": "m-extras",
+  "title": "EXTRAS",
+  "blurb": "",
+  "note": "",
+  "items": []
+ }
+]

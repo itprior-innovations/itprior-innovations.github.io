@@ -6,7 +6,7 @@ self.addEventListener('fetch',e=>{
  const nav=r.mode==='navigate';
  e.respondWith((async()=>{
   const c=await caches.open(V);
-  if(nav){try{const n=await fetch(r);c.put(r,n.clone());return n}catch(_){return (await c.match(r))||Response.error()}}
+  if(nav){try{const n=await fetch(r);c.put('/',n.clone());return n}catch(_){return (await c.match('/'))||Response.error()}}
   const hit=await c.match(r);if(hit){fetch(r).then(n=>{if(n.ok)c.put(r,n)}).catch(()=>{});return hit}
   try{const n=await fetch(r);if(n.ok)c.put(r,n.clone());return n}catch(_){return Response.error()}
  })());
