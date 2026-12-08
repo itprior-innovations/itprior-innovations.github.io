@@ -27,8 +27,8 @@ M.forEach(function(c){
   var h='<h2>'+c.title+'</h2>'+(c.blurb?'<p class="bl">'+c.blurb+'</p>':'')+'<div class="items">';
   c.items.forEach(function(it,i){
     h+='<div class="it'+(it.img?'':' noimg')+'" role="button" tabindex="0" data-c="'+c.id+'" data-i="'+i+'">'+
-      (it.img?'<span class="im"><img loading="eager" decoding="async" src="'+it.img+'?v=15" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+'</span>':'')+
-      '<span class="tx"><div class="nr"><div class="nm">'+vicon(it)+it.n+(it.star?'<span class="st">&#9733;</span>':'')+(it.hp?'<span class="hp">HIGH PROTEIN</span>':'')+'</div><div class="pr">'+it.p+'</div></div>'+(it.d?'<div class="ds">'+it.d+'</div>':'')+'</span>'+
+      (it.img?'<span class="im"><img loading="eager" decoding="async" src="'+it.img+'?v=15" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+(it.hp?'<span class="hp">HIGH PROTEIN</span>':'')+'</span>':'')+
+      '<span class="tx"><div class="nr"><div class="nm">'+vicon(it)+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></div>'+(it.d?'<div class="ds">'+it.d+'</div>':'')+'</span>'+
       '<button class="hb" aria-label="Add to my picks">'+heart+'</button></div>';
   });
   h+='</div>'+(c.note?'<p class="note">'+c.note+'</p>':'');
