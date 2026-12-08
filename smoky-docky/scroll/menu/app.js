@@ -39,13 +39,13 @@ function paint(){
   var n=0,t=0;Object.keys(picks).forEach(function(k){n+=picks[k].q;t+=picks[k].q*num(picks[k].p)});
   $('#bar').hidden=!n;$('#barN').textContent=n;$('#barT').textContent=fx(t);
   document.querySelectorAll('.it').forEach(function(el){var c=M.filter(function(x){return x.id===el.dataset.c})[0];var it=c.items[+el.dataset.i];el.querySelector('.hb').classList.toggle('on',!!picks[it.n])});
-  if(cur){var d=$('#dHeart');d.classList.toggle('on',!!picks[cur.n]);d.querySelector('span').textContent=picks[cur.n]?'In my picks':'Add to my picks'}
+  if(cur){var d=$('#dHeart');d.classList.toggle('on',!!picks[cur.n]);d.querySelector('span').textContent=picks[cur.n]?'Added':'Add'}
 }
 function toggle(it){if(picks[it.n])delete picks[it.n];else picks[it.n]={q:1,p:it.p};paint()}
 list.addEventListener('click',function(e){var f=find(e);if(!f)return;if(e.target.closest('.hb')){toggle(f.it);return}openDish(f.c,f.it)});
-function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=17" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=it.d||c.blurb;$('#dPrice').textContent=fx(num(it.p));$('#dish').hidden=false;$('#bg').hidden=false;paint()}
+function openDish(c,it){cur=it;$('#dImg').innerHTML=it.img?'<img src="'+it.img+'?v=17" alt="">':'';$('#dCat').textContent=c.title;var dn=$('#dName');dn.innerHTML=vmark(it);dn.appendChild(document.createTextNode(it.n));$('#dDesc').textContent=it.d||c.blurb;$('#dPrice').textContent=fx(num(it.p));$('#dish').hidden=false;$('#bg').hidden=false;paint();placeX()}function placeX(){var dx=$('#dishX');if(!dx)return;if($('#dish').hidden){dx.hidden=true;return}dx.hidden=false;var r=$('#dish').getBoundingClientRect();dx.style.top=Math.max(8,r.top-50)+'px';dx.style.left=(r.right-54)+'px'}addEventListener('resize',placeX)
 $('#dHeart').addEventListener('click',function(){toggle(cur)});
-function closeAll(){$('#dish').hidden=true;$('#drawer').hidden=true;$('#bg').hidden=true;cur=null}
+function closeAll(){$('#dish').hidden=true;$('#drawer').hidden=true;$('#bg').hidden=true;cur=null;var dx=$('#dishX');if(dx)dx.hidden=true}
 document.addEventListener('click',function(e){var w=e.target.closest('#waSend');if(w){e.preventDefault();var u=w.getAttribute('href');if(u&&u!=='#'){var a=window.open(u,'_blank');if(!a)location.href=u}return}if(e.target.closest('[data-close]')||e.target.id==='bg')closeAll()});
 addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
 function findIt(k){for(var ci=0;ci<MENU.length;ci++){var f=MENU[ci].items.find(function(x){return x.n===k});if(f)return f}return null}
