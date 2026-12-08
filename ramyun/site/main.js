@@ -626,7 +626,7 @@
 /* no background sound: force every media element silent */
 document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; });
 
-/* background music: "Senbazuru" by Kevin MacLeod, incompetech.com (CC BY 4.0). On by default: tries audible autoplay, falls back to muted autoplay, unmutes on the first touch/scroll/click/keypress anywhere. Shared sessionStorage key keeps the choice across site and menu. */
+/* background music: in-house ramen lofi loop (composed programmatically for this brand, no attribution required). On by default: tries audible autoplay, falls back to muted autoplay, unmutes on the first touch/scroll/click/keypress anywhere. Shared sessionStorage key keeps the choice across site and menu. */
 (function () {
   const KEY = 'ramyun-sound';
   const a = document.createElement('audio');

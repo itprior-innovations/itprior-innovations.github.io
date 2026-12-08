@@ -87,7 +87,7 @@ function filt(v){v=(v||'').trim().toLowerCase();var shown=0;
   lastQ=v}
 $('#q').addEventListener('input',function(){filt(this.value)});
 /* music: in-house ramen lofi loop (no attribution required). Previously "Senbazuru" Kevin MacLeod (CC BY 4.0, incompetech.com). On by default: tries audible autoplay, falls back to muted autoplay, unmutes on first touch/scroll/click/keypress anywhere. Shared sessionStorage key keeps the choice across site and menu. */
-var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/ramen-lofi-loop.m4a?v=4" type="audio/mp4"><source src="assets/audio/ramen-lofi-loop.mp3?v=4" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
+var a=document.createElement('audio');a.innerHTML='<source src="assets/audio/ramen-lofi-loop.m4a?v=5" type="audio/mp4"><source src="assets/audio/ramen-lofi-loop.mp3?v=5" type="audio/mpeg">';window.__bgm=a;a.loop=true;a.volume=.5;a.preload='auto';
 var want=sessionStorage.getItem('ramyun-sound')!=='off',sb=$('#snd');
 function pt(on){sb.classList.toggle('on',on)}
 a.addEventListener('play',function(){pt(!a.muted)});
