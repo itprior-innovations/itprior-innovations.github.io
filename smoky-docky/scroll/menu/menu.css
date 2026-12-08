@@ -207,3 +207,5 @@ html:not([lang=en]) .vfbar button,html:not([lang=en]) .tabs button{letter-spacin
 body:not(.g) .it .im .vg{display:none}
 body:not(.g) .it .vi{display:inline-flex;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
 .it .vi svg{width:100%;height:100%}
+
+.hp{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.08em;line-height:1;padding:2px 4px;margin-left:5px;border:1px solid currentColor;border-radius:3px;opacity:.8;vertical-align:2px;white-space:nowrap}

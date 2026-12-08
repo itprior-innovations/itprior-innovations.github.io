@@ -17,31 +17,34 @@ window.MENU=[
     "n": "Special Charcoal Shawarma",
     "p": "₹156",
     "star": true,
-    "img": "assets/img/gen/special_charcoal_shawarma.webp",
+    "img": "assets/img/real/special_charcoal_shawarma.webp",
     "v": 0,
-    "d": "Coal-heated sliced chicken rolled in a traditional rumali roti with smoky docky special sauce"
+    "d": "Coal-heated sliced chicken rolled in a traditional rumali roti with smoky docky special sauce",
+    "hp": true
    },
    {
     "n": "Peri-Peri Charcoal Shawarma",
     "p": "₹156",
     "star": true,
-    "img": "assets/img/gen/peri_peri_charcoal_shawarma.webp",
+    "img": "assets/img/real/peri_peri_charcoal_shawarma.webp",
     "v": 0,
-    "d": "Thinly sliced barbeque chicken with exotic peri-peri seasoning rolled in rumali roti"
+    "d": "Thinly sliced barbeque chicken with exotic peri-peri seasoning rolled in rumali roti",
+    "hp": true
    },
    {
     "n": "Chipotle Chicken Shawarma",
     "p": "₹156",
     "star": true,
-    "img": "assets/img/gen/chipotle_chicken_shawarma.webp",
+    "img": "assets/img/real/chipotle_chicken_shawarma.webp",
     "v": 0,
-    "d": "Barbequed chicken with vibrant, smoky flavours of chipotle rolled in rumali roti"
+    "d": "Barbequed chicken with vibrant, smoky flavours of chipotle rolled in rumali roti",
+    "hp": true
    },
    {
     "n": "Tandoori Chicken Shawarma",
     "p": "₹156",
     "star": false,
-    "img": "assets/img/gen/tandoori_chicken_shawarma.webp",
+    "img": "assets/img/real/tandoori_chicken_shawarma.webp",
     "v": 0,
     "d": "Tandoori chicken with vibrant, smoky flavours of Indian masalas rolled in rumali roti"
    },
@@ -73,7 +76,7 @@ window.MENU=[
     "n": "Egg Chicken Shawarma",
     "p": "₹167",
     "star": true,
-    "img": "assets/img/gen/egg_chicken_shawarma.webp",
+    "img": "assets/img/real/egg_chicken_shawarma.webp",
     "v": 0,
     "d": "Barbequed chicken and egg rolled in rumali roti"
    },
@@ -81,9 +84,10 @@ window.MENU=[
     "n": "Chicken n'cheese Shawarma",
     "p": "₹167",
     "star": false,
-    "img": "assets/img/gen/chicken_n_cheese_shawarma.webp",
+    "img": "assets/img/real/chicken_ncheese_shawarma.webp",
     "v": 0,
-    "d": "Rich combination of barbequed chicken with melted cheddar rolled in rumali roti"
+    "d": "Rich combination of barbequed chicken with melted cheddar rolled in rumali roti",
+    "hp": true
    },
    {
     "n": "Combo Charcoal Shawarma",
@@ -105,9 +109,10 @@ window.MENU=[
     "n": "Veg Shawarma",
     "p": "₹135",
     "star": false,
-    "img": "assets/img/gen/veg_shawarma.webp",
+    "img": "assets/img/real/veg_shawarma.webp",
     "v": 1,
-    "d": "Seasonal vegetables rolled in a traditional rumali roti"
+    "d": "Seasonal vegetables rolled in a traditional rumali roti",
+    "hp": true
    },
    {
     "n": "Falafel Shawarma",
@@ -169,9 +174,10 @@ window.MENU=[
     "n": "Kickass UFO Burger",
     "p": "₹149",
     "star": true,
-    "img": "assets/img/gen/kickass_ufo_burger.webp",
+    "img": "assets/img/real/kickass_ufo_burger.webp",
     "v": 0,
-    "d": "Charcoal grilled chicken with our signature hot sauce, mayonnaise, cheese, Chipotle and vegetables"
+    "d": "Charcoal grilled chicken with our signature hot sauce, mayonnaise, cheese, Chipotle and vegetables",
+    "hp": true
    },
    {
     "n": "Stellar UFO Burger",
@@ -179,13 +185,14 @@ window.MENU=[
     "star": false,
     "img": "assets/img/gen/stellar_ufo_burger.webp",
     "v": 0,
-    "d": "Charcoal grilled chicken with unique blend of sauce with fried egg, cheese and vegetables"
+    "d": "Charcoal grilled chicken with unique blend of sauce with fried egg, cheese and vegetables",
+    "hp": true
    },
    {
     "n": "Flare Burger",
     "p": "₹139",
     "star": false,
-    "img": "assets/img/gen/flare_burger.webp",
+    "img": "assets/img/real/flare_burger.webp",
     "v": 0,
     "d": "Charcoal grilled burger with hot spicy garlic sauce, cheese, chipotle and vegetables"
    },
@@ -281,7 +288,7 @@ window.MENU=[
     "n": "Regular Fries",
     "p": "₹139",
     "star": false,
-    "img": "assets/img/gen/regular_fries.webp",
+    "img": "assets/img/real/regular_fries.webp",
     "v": 1,
     "d": "Classic deep-fried potato slices served with a sauce of your choice"
    },
@@ -289,7 +296,7 @@ window.MENU=[
     "n": "Peri - Peri Fries",
     "p": "₹159",
     "star": true,
-    "img": "assets/img/gen/peri_peri_fries.webp",
+    "img": "assets/img/real/peri_peri_fries.webp",
     "v": 1,
     "d": "Crispy fries, sprinkled with peri-peri seasoning"
    },
@@ -305,7 +312,7 @@ window.MENU=[
     "n": "Veg Nuggets",
     "p": "₹129",
     "star": false,
-    "img": "assets/img/gen/veg_nuggets.webp",
+    "img": "assets/img/real/veg_nuggets.webp",
     "v": 1,
     "d": "Combination of boiled vegetables and potatoes coated in bread crumbs"
    },
@@ -321,7 +328,7 @@ window.MENU=[
     "n": "Chicken Nuggets",
     "p": "₹149",
     "star": true,
-    "img": "assets/img/gen/chicken_nuggets.webp",
+    "img": "assets/img/real/chicken_nuggets.webp",
     "v": 0,
     "d": "Small pieces of boneless fried chicken"
    }
@@ -607,4 +614,4 @@ window.MENU=[
    }
   ]
  }
-]
+];
