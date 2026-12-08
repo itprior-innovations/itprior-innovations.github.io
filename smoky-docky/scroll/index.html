@@ -16,7 +16,7 @@
 :root{--y:#fcd81b;--k:#0c0b0a;--c:#f3ead8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--k);overflow-x:clip}
-body{background:var(--k);color:#fff;font-family:'IN',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--k);color:#fff;font-family:'IN',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 #track{height:760vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;background:#0c0b0a}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -138,7 +138,7 @@ nav .ig-l{width:38px;height:38px}
   <div class="sc" data-i="2"><span class="n">03 &middot; The Shave</span><h2>The<br>Shave</h2><p>Cut thin, cut to order, slice after slice.</p></div>
   <div class="sc r" data-i="3"><span class="n">04 &middot; The Wrap</span><h2>The<br>Wrap</h2><p>Sauce, pickles, hot chicken. Rolled tight, handed over warm.</p></div>
   <div class="sc" data-i="4"><span class="n">05 &middot; The Table</span><h2>Eat<br>Smoky</h2><p>Burgers, fries and shakes sit beside the shawarma. Pick your side.</p></div>
-  <div id="end"><div><b>Hungry yet?</b><span>Dine in or take away. Open the menu and pick.</span><span class="mcred" style="font-size:10px;opacity:.55;letter-spacing:.04em;margin-top:6px;display:block">Music: Satie, Gymnop&eacute;die No.&nbsp;1 &middot; public domain recording via Musopen</span></div><div class="row"><a class="cta" href="https://smoky-menu-private-test.aisivendra.workers.dev/">View menu</a><a class="cta o" href="#" data-demo>Order demo</a></div></div>
+  <div id="end"><div><b>Hungry yet?</b><span>Dine in or take away. Open the menu and pick.</span><span class="mcred" style="font-size:10px;opacity:.55;letter-spacing:.04em;margin-top:6px;display:block">Music: Satie, Gymnop&eacute;die No.&nbsp;1 &middot; public domain recording via Musopen</span></div><div class="row"><a class="cta" href="https://itprior-smoky-menu.itprior-innovations.workers.dev/">View menu</a><a class="cta o" href="#" data-demo>Order demo</a></div></div>
   <div id="hint">Scroll</div>
  </section>
 </main>
@@ -159,11 +159,13 @@ const portrait=innerHeight>innerWidth*1.05;const small=!portrait&&innerWidth*Mat
 const imgs=N.map(()=>null);let ready=0;
 function load(i){return new Promise(r=>{const im=new Image();im.decoding='async';im.src='a/'+N[i]+SUF+'.webp';im.onload=()=>{imgs[i]=im;ready++;r()};im.onerror=r})}
 const isV=im=>im&&im.tagName==='VIDEO';
-function upgrade(i){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');
- fetch('a/'+N[i]+(portrait?'_vp':'_v')+'.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{
-  v.src=URL.createObjectURL(b);
-  v.addEventListener('loadeddata',()=>{Object.defineProperty(v,'naturalWidth',{get:()=>v.videoWidth});Object.defineProperty(v,'naturalHeight',{get:()=>v.videoHeight});imgs[i]=v;v.currentTime=0.001},{once:true});
- }).catch(()=>{})}
+function upgrade(i){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disablePictureInPicture=true;
+ Object.defineProperty(v,'naturalWidth',{get:()=>v.videoWidth});Object.defineProperty(v,'naturalHeight',{get:()=>v.videoHeight});
+ v.src='a/'+N[i]+(portrait?'_vp':'_v')+'.mp4';
+ v.addEventListener('loadeddata',()=>{v.currentTime=0.001});
+ v.addEventListener('seeked',()=>{if(v.videoWidth)imgs[i]=v},{once:true});
+ v.addEventListener('error',()=>{},{once:true});
+ v.load()}
 let W=0,H=0,D=1;
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;[cv,fx].forEach(c=>{c.width=Math.round(W*D);c.height=Math.round(H*D)})}
 size();addEventListener('resize',size);

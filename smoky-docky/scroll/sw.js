@@ -1,8 +1,9 @@
-const V='v2-15';
+const V='v2-16';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+ if(/\.(mp4|mp3|woff2)(\?|$)/.test(r.url))return;
  const nav=r.mode==='navigate';
  e.respondWith((async()=>{
   const c=await caches.open(V);
