@@ -689,3 +689,31 @@ document.querySelectorAll('video').forEach(m => { m.muted = true; m.volume = 0; 
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { upd(); tick = false; }); } }, { passive: true });
   addEventListener('resize', upd); upd();
 })();
+
+/* auto-scroll: slow steady scroll, tap or any touch/wheel/key stops it */
+(function () {
+  const b = document.createElement('button');
+  b.id = 'ascr'; b.type = 'button';
+  b.setAttribute('aria-label', 'Auto scroll'); b.setAttribute('aria-pressed', 'false');
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  b.innerHTML = PLAY;
+  document.body.appendChild(b);
+  let on = false, raf = 0, last = 0;
+  const spd = () => Math.max(60, (document.body.scrollHeight - innerHeight) / 85);
+  function tick(now) {
+    if (!on) return;
+    const dt = Math.min(.06, (now - last) / 1000 || .016); last = now;
+    const max = document.body.scrollHeight - innerHeight;
+    const y = scrollY + spd() * dt;
+    if (y >= max - 1) { window.scrollTo(0, max); stop(); return; }
+    window.scrollTo(0, y);
+    raf = requestAnimationFrame(tick);
+  }
+  function start() { if (on) return; on = true; b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Stop auto scroll'); b.innerHTML = PAUSE; last = performance.now(); raf = requestAnimationFrame(tick); }
+  function stop() { if (!on) return; on = false; b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Auto scroll'); b.innerHTML = PLAY; cancelAnimationFrame(raf); }
+  b.addEventListener('click', e => { e.stopPropagation(); on ? stop() : start(); });
+  addEventListener('wheel', stop, { passive: true });
+  addEventListener('keydown', e => { if ([' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) stop(); });
+  addEventListener('pointerdown', e => { if (!e.target.closest || !e.target.closest('#ascr')) stop(); }, true);
+})();

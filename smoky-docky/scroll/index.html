@@ -112,6 +112,9 @@ nav a:hover{color:var(--y)}
 .sc:before{content:"";position:absolute;inset:-60px -80px -40px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);pointer-events:none}
 .ig-l,#snd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#00000055;color:#fff;cursor:pointer;padding:0}
 .ig-l[aria-disabled=true]{opacity:.5;cursor:default}
+#ascr{position:fixed;z-index:31;left:clamp(12px,2vw,28px);bottom:calc(130px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#00000055;color:#fff;cursor:pointer;padding:0}
+#ascr.on{color:var(--y);border-color:var(--y)}
+#ascr svg{width:18px;height:18px;fill:currentColor}
 #snd{position:fixed;z-index:31;left:clamp(12px,2vw,28px);bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 #snd.on{border-color:var(--y);color:var(--y)}
 #snd svg,.ig-l svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -348,4 +351,21 @@ document.getElementById('frForm').addEventListener('submit',function(e){e.preven
 window.__bnavState=function(p){var k=p<.12?0:p<.45?1:p<.85?2:4;btns.forEach(function(b,i){b.classList.toggle('on',(i===0&&k===0)||(i===1&&k===1)||(i===2&&k===2)||(i===4&&k===4))})};
 })();
 </script>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<script>
+/* auto-scroll: slow steady scroll, tap or any touch/wheel/key stops it */
+(function(){var b=document.createElement('button');b.id='ascr';b.type='button';b.setAttribute('aria-label','Auto scroll');b.setAttribute('aria-pressed','false');
+var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+b.innerHTML=PLAY;document.body.appendChild(b);
+var on=false,raf=0,last=0;
+function spd(){return Math.max(60,(document.body.scrollHeight-innerHeight)/75)}
+function tick(now){if(!on)return;var dt=Math.min(.06,(now-last)/1000||.016);last=now;var max=document.body.scrollHeight-innerHeight;var y=scrollY+spd()*dt;if(y>=max-1){window.scrollTo(0,max);stop();return}window.scrollTo(0,y);raf=requestAnimationFrame(tick)}
+function start(){if(on)return;on=true;b.classList.add('on');b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Stop auto scroll');b.innerHTML=PAUSE;last=performance.now();raf=requestAnimationFrame(tick)}
+function stop(){if(!on)return;on=false;b.classList.remove('on');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Auto scroll');b.innerHTML=PLAY;cancelAnimationFrame(raf)}
+b.addEventListener('click',function(e){e.stopPropagation();if(on)stop();else start()});
+addEventListener('wheel',stop,{passive:true});
+addEventListener('keydown',function(e){if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)>=0)stop()});
+addEventListener('pointerdown',function(e){if(!e.target.closest||!e.target.closest('#ascr'))stop()},true);
+})();
+</script>
+</body></html>

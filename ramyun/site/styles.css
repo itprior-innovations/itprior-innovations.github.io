@@ -675,6 +675,10 @@ body.is-loading .layer, body.is-loading .hero-stage .stage-pin > *:not(canvas) {
 .dish-wish .h { font-size: 18px; line-height: 1; color: var(--amber); }
 .dish-wish.on { border-color: var(--amber); background: var(--amber-soft); }
 
+
+#ascr { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: calc(118px + env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(14,12,10,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); border: 1px solid var(--line); cursor: pointer; padding: 0; }
+#ascr.on { color: var(--amber); border-color: var(--amber); }
+#ascr svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .snd-toggle { position: fixed; left: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 999px; background: rgba(14,12,10,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); border: 1px solid var(--line); font-size: 10px; letter-spacing: .12em; cursor: pointer; }
 .snd-toggle.on { border-color: var(--amber); }
 .snd-ico { width: 14px; height: 12px; display: inline-block; background: linear-gradient(currentColor,currentColor) 0 50%/3px 4px no-repeat, linear-gradient(currentColor,currentColor) 5px 50%/3px 8px no-repeat, linear-gradient(currentColor,currentColor) 10px 50%/3px 12px no-repeat; opacity: .55; }
