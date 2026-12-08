@@ -1,4 +1,4 @@
-const V='v70';const BASE=new URL('./',location).pathname;
+const V='v71';const BASE=new URL('./',location).pathname;
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
