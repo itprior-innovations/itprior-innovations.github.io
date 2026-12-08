@@ -57,7 +57,7 @@ body.g .it{position:relative;flex-direction:column;align-items:stretch;gap:0;pad
 body.g .it .im{width:100%;height:auto;aspect-ratio:4/3;border-radius:0}
 body.g .it .tx{padding:9px 10px 3px}
 body.g .it .nm{font-size:12px;min-height:2.6em}
-body.g .it .pr{padding:0;margin-top:0}body.g .it .ds{padding:0 10px 10px;font-size:10.5px}
+body.g .it .pr{padding:0;margin-top:0}body.g .it .ds{padding:0 0 10px;font-size:10.5px}
 body.g .it .hb{position:absolute;top:6px;right:6px;width:34px;height:34px;background:rgba(10,8,7,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 body.g .it.noimg{padding:14px 12px}
 .x{font-size:0;line-height:0;padding:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efe8dc' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:16px}
@@ -174,3 +174,8 @@ font{vertical-align:inherit}
 .vfbar::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
 .vfbar button{white-space:nowrap}
 html:not([lang=en]) .vfbar button,html:not([lang=en]) .tabs button{letter-spacing:.03em;font-size:10px;padding-left:12px;padding-right:12px}
+
+.it .vi{display:none}
+body:not(.g) .it .im .vg{display:none}
+body:not(.g) .it .vi{display:inline-flex;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+.it .vi svg{width:100%;height:100%}

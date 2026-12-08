@@ -17,6 +17,9 @@ window.__curSet=function(c){cc=CUR[c]||null;reprice();paint();var dr=document.ge
 var heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>';
 var list=$('#list'),tabs=$('#tabs');
 function vmark(it){return it.v===2?'<i class="vg"></i><i class="vg nv d2"></i>':it.v===0?'<i class="vg nv"></i>':'<i class="vg"></i>'}
+var VI_LEAF='<svg viewBox="0 0 24 24"><path d="M12 3C7 7 4.5 11 4.5 15.5A7.5 7.5 0 0 0 12 23a7.5 7.5 0 0 0 7.5-7.5C19.5 11 17 7 12 3z" fill="#2e9e4f"/><path d="M12 8v11" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var VI_DRUM='<svg viewBox="0 0 24 24"><path d="M14.8 2.8a6 6 0 0 0-6.2 7.3l-5.2 5.2a2.4 2.4 0 1 0 1.4 1.4 2.4 2.4 0 1 0 3.4-2.2l5-5A6 6 0 1 0 14.8 2.8z" fill="#e5252b"/></svg>';
+function vicon(it){return '<span class="vi" aria-hidden="true">'+(it.v===1?VI_LEAF:VI_DRUM)+'</span>'}
 var vf='all';
 M.forEach(function(c){
   var b=document.createElement('button');b.textContent=c.title.replace(/ FUSION| RAMEN/g,'').trim()||c.title;b.dataset.id=c.id;tabs.appendChild(b);
@@ -25,7 +28,7 @@ M.forEach(function(c){
   c.items.forEach(function(it,i){
     h+='<div class="it'+(it.img?'':' noimg')+'" role="button" tabindex="0" data-c="'+c.id+'" data-i="'+i+'">'+
       (it.img?'<span class="im"><img loading="eager" decoding="async" src="'+it.img+'?v=14" alt="'+it.n.replace(/"/g,'')+'">'+vmark(it)+'</span>':'')+
-      '<span class="tx"><div class="nr"><div class="nm">'+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></div>'+(it.d?'<div class="ds">'+it.d+'</div>':'')+'</span>'+
+      '<span class="tx"><div class="nr"><div class="nm">'+vicon(it)+it.n+(it.star?'<span class="st">&#9733;</span>':'')+'</div><div class="pr">'+it.p+'</div></div>'+(it.d?'<div class="ds">'+it.d+'</div>':'')+'</span>'+
       '<button class="hb" aria-label="Add to my picks">'+heart+'</button></div>';
   });
   h+='</div>'+(c.note?'<p class="note">'+c.note+'</p>':'');
