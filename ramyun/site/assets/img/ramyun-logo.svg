@@ -1,0 +1,23 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ramyun logo">
+  <circle cx="256" cy="256" r="247" fill="#ED1B24"/>
+  <circle cx="256" cy="256" r="241" fill="none" stroke="#F5EFE0" stroke-width="7"/>
+  <g fill="none" stroke="#F5EFE0" stroke-width="6" stroke-linecap="round" opacity=".95">
+    <path d="M 213 252 A 22 22 0 0 0 257 252"/>
+    <path d="M 198 252 A 37 37 0 0 0 272 252"/>
+    <path d="M 183 252 A 52 52 0 0 0 287 252"/>
+    <path d="M 168 252 A 67 67 0 0 0 302 252"/>
+    <path d="M 153 252 A 82 82 0 0 0 317 252"/>
+    <path d="M 138 252 A 97 97 0 0 0 332 252"/>
+    <path d="M 123 252 A 112 112 0 0 0 347 252"/>
+    <path d="M 108 252 A 127 127 0 0 0 362 252"/>
+    <path d="M 93 252 A 142 142 0 0 0 377 252"/>
+    <path d="M 78 252 A 157 157 0 0 0 392 252"/>
+  </g>
+  <text x="236" y="200" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="66" letter-spacing="4" fill="#F5EFE0">RAMYUN</text>
+  <g>
+    <polygon points="253,232 449,143 456,157 258,245" fill="#4A0B0E"/>
+    <polygon points="256,252 451,181 457,195 261,263" fill="#4A0B0E"/>
+    <line x1="262" y1="233" x2="446" y2="152" stroke="#8E1B20" stroke-width="2.5"/>
+    <line x1="265" y1="253" x2="448" y2="190" stroke="#8E1B20" stroke-width="2.5"/>
+  </g>
+</svg>
