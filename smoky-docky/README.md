@@ -2,8 +2,8 @@
 
 Everything for the Smoky Docky charcoal shawarma brand in one place.
 
-- scroll/ - cinematic scroll film site (live: https://itprior-smoky-scroll.aisivendra.workers.dev/, mirror: /smoky-docky/scroll/)
-- menu/ - QR digital menu v54 (live: https://itprior-smoky-menu.aisivendra.workers.dev/, mirror: /smoky-docky/menu/)
+- scroll/ - cinematic scroll film site (live: https://itprior-smoky-scroll.itprior-innovations.workers.dev/, mirror: /smoky-docky/scroll/)
+- menu/ - QR digital menu v54 (live: https://itprior-smoky-menu.itprior-innovations.workers.dev/, mirror: /smoky-docky/menu/)
 - brand/ - logo files and brand research
 - qr-card/ - print-ready table tent QR card (front/back/A4 sheet + build script)
 
