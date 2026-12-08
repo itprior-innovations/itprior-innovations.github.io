@@ -1,0 +1,13 @@
+const V='v2-15';
+self.addEventListener('install',e=>{self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+ const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+ const nav=r.mode==='navigate';
+ e.respondWith((async()=>{
+  const c=await caches.open(V);
+  if(nav){try{const n=await fetch(r);c.put(r,n.clone());return n}catch(_){return (await c.match(r))||Response.error()}}
+  const hit=await c.match(r);if(hit){fetch(r).then(n=>{if(n.ok)c.put(r,n)}).catch(()=>{});return hit}
+  try{const n=await fetch(r);if(n.ok)c.put(r,n.clone());return n}catch(_){return Response.error()}
+ })());
+});
