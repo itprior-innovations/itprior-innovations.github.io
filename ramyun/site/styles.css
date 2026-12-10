@@ -254,7 +254,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .simmer-cue { position: absolute; bottom: calc(4vh + env(safe-area-inset-bottom,0px)); left: 50%; transform: translateX(-50%); color: var(--dim); }
 /* phones: keep the scroll hint clear of the floating Instagram and WhatsApp buttons */
 @media (max-width:900px){
-  .simmer-cue{ left: 18px; transform: none; right: auto; bottom: calc(200px + env(safe-area-inset-bottom,0px)); text-align:left; text-shadow:0 1px 10px rgba(0,0,0,.75); }
+  .simmer-cue{ left: 22px; transform: none; right: auto; bottom: calc(200px + env(safe-area-inset-bottom,0px)); text-align:left; color:#fff; font-weight:500; letter-spacing:.22em; background:rgba(8,6,5,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); padding:8px 12px; border-radius:2px; text-shadow:0 1px 3px rgba(0,0,0,.9), 0 2px 12px rgba(0,0,0,.7); }
 }
 
 /* ============================================================
