@@ -251,7 +251,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-text-stroke: 1.5px rgba(237,27,36,.55); writing-mode: vertical-rl;
   text-shadow: 0 0 60px rgba(237,27,36,.2);
 }
-.simmer-cue { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); color: var(--dim); }
+.simmer-cue { position: absolute; bottom: calc(4vh + env(safe-area-inset-bottom,0px)); left: 50%; transform: translateX(-50%); color: var(--dim); }
+/* phones: keep the scroll hint clear of the floating Instagram and WhatsApp buttons */
+@media (max-width:900px){
+  .simmer-cue{ left: 18px; transform: none; right: auto; bottom: calc(200px + env(safe-area-inset-bottom,0px)); text-align:left; text-shadow:0 1px 10px rgba(0,0,0,.75); }
+}
 
 /* ============================================================
    SIGNATURE BOWLS (restored: block lost in v55 slimming)
