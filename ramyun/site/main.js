@@ -304,7 +304,8 @@
     r = simmerStage.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) {
       const p = prog(simmerStage);
-      slide(lTare, seg(p, 0.04, 0.3), -30, 0);
+      /* no horizontal slide on phones: -30 px pushed the heading off the left edge while it animated in */
+      slide(lTare, seg(p, 0.04, 0.3), isMobile ? 0 : -30, 0);
       simmerMedia.style.setProperty('--sp', p.toFixed(3));
       if (simSeq) simSeq.setProgress(p);
       simmerVert.textContent = Math.round(easeOut(p) * 98);
