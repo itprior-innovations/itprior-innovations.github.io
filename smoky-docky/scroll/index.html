@@ -120,6 +120,9 @@ nav a:hover{color:var(--y)}
 #snd svg,.ig-l svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #snd .w{opacity:0}#snd.on .w{opacity:1}
 nav .ig-l{width:38px;height:38px}
+#end{bottom:0}
+body.ended nav,body.ended #snd,body.ended #ascr,body.ended #hint{opacity:0;pointer-events:none;transition:opacity .35s ease}
+body.ended #stage .sc{opacity:0!important;transition:opacity .35s ease}
 </style></head>
 <body>
 <div id="load"><div class="lsmoke"><i></i><i></i><i></i><i></i><i></i></div><div class="lin"><img src="a/logo_v2.webp" alt="Smoky Docky"><span>CHARCOAL SHAWARMA</span><div class="lbar"><i></i></div></div></div>
@@ -162,13 +165,33 @@ const portrait=innerHeight>innerWidth*1.05;const small=!portrait&&innerWidth*Mat
 const imgs=N.map(()=>null);let ready=0;
 function load(i){return new Promise(r=>{const im=new Image();im.decoding='async';im.src='a/'+N[i]+SUF+'.webp';im.onload=()=>{imgs[i]=im;ready++;r()};im.onerror=r})}
 const isV=im=>im&&im.tagName==='VIDEO';
-function upgrade(i){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disablePictureInPicture=true;
- Object.defineProperty(v,'naturalWidth',{get:()=>v.videoWidth});Object.defineProperty(v,'naturalHeight',{get:()=>v.videoHeight});
- v.src='a/'+N[i]+(portrait?'_vp':'_v')+'.mp4';
- v.addEventListener('loadeddata',()=>{v.currentTime=0.001});
- v.addEventListener('seeked',()=>{if(v.videoWidth)imgs[i]=v},{once:true});
- v.addEventListener('error',()=>{},{once:true});
- v.load()}
+/* frames, not video seeking: each scene is a frame sequence built from its own clip.
+   This is what fixes the phone, where only the last MP4 ever played. */
+const SEQ=N.map(()=>({frames:[],count:0,want:0,loading:false}));
+function frameOf(i,t){
+ const s=SEQ[i];if(!s.count)return null;
+ const idx=Math.max(0,Math.min(s.count-1,Math.round(clamp(t)*(s.count-1))));
+ for(let d=0;d<s.count;d++){
+  const a=s.frames[idx-d],b=s.frames[idx+d];
+  if(a&&a.complete&&a.naturalWidth)return a;
+  if(b&&b.complete&&b.naturalWidth)return b;
+ }
+ return null;
+}
+function loadFrames(i){
+ const s=SEQ[i];if(s.loading)return;s.loading=true;
+ fetch('a/frames/'+N[i]+'/manifest.json',{cache:'force-cache'}).then(r=>r.json()).then(m=>{
+  s.count=m.count;s.want=m.count;
+  const stride=(navigator.connection&&navigator.connection.effectiveType==='3g')?3:2;
+  const order=[];for(let k=0;k<m.count;k+=stride)order.push(k);
+  for(let k=1;k<m.count;k++)if(k%stride)order.push(k);
+  order.forEach(k=>{
+   const im=new Image();im.decoding='async';
+   im.src='a/frames/'+N[i]+'/f'+String(k+1).padStart(3,'0')+'.webp';
+   s.frames[k]=im;
+  });
+ }).catch(()=>{s.loading=false});
+}
 let W=0,H=0,D=1;
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;[cv,fx].forEach(c=>{c.width=Math.round(W*D);c.height=Math.round(H*D)})}
 size();addEventListener('resize',size);
@@ -176,9 +199,8 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const sm=(a,b,v)=>ease(clamp((v-a)/(b-a)));
 function drawImg(i,a,t){ // t 0..1 inside this scene
- const im=imgs[i];if(!im||a<=0)return;
- if(isV(im)&&im.duration){const tt=clamp(t)*(im.duration-.05);if(!im.seeking&&Math.abs(im.currentTime-tt)>.02)im.currentTime=tt}
- const c=isV(im)?[1,1,0,0]:CAM[i],z=c[0]+(c[1]-c[0])*t;
+ const fr=frameOf(i,t),im=fr||imgs[i];if(!im||a<=0)return;
+ const c=CAM[i],z=c[0]+(c[1]-c[0])*t;
  const cw=cv.width,ch=cv.height,ir=im.naturalWidth/im.naturalHeight,cr=cw/ch;
  let bw,bh;if(cr>ir){bw=cw;bh=cw/ir}else{bh=ch;bw=ch*ir}
  bw*=z*1.04;bh*=z*1.04;
@@ -204,10 +226,9 @@ function dissolve(i,a){
  occ.globalCompositeOperation='source-over';occ.globalAlpha=1;occ.clearRect(0,0,oc.width,oc.height);
  const sv=cx;
  // draw next scene into oc using same camera as drawImg (t=0)
- const im=imgs[i];if(!im)return;
- const c=isV(im)?[1,1,0,0]:CAM[i],z=c[0],cw=oc.width,ch=oc.height,ir=im.naturalWidth/im.naturalHeight,cr=cw/ch;let bw,bh;if(cr>ir){bw=cw;bh=cw/ir}else{bh=ch;bw=ch*ir}
+ const im=frameOf(i,0)||imgs[i];if(!im)return;
+ const c=CAM[i],z=c[0],cw=oc.width,ch=oc.height,ir=im.naturalWidth/im.naturalHeight,cr=cw/ch;let bw,bh;if(cr>ir){bw=cw;bh=cw/ir}else{bh=ch;bw=ch*ir}
  bw*=z*1.04;bh*=z*1.04;const f=portrait?[.5,FYP[i]]:F[i];let ox=cw/2-f[0]*bw+(c[2]*(-.5))*cw,oy=ch/2-f[1]*bh+(c[3]*(-.5))*ch;ox=clamp(ox,cw-bw,0);oy=clamp(oy,ch-bh,0);
- if(isV(im)&&im.duration&&!im.seeking&&im.currentTime>.03)im.currentTime=0;
  occ.drawImage(im,ox,oy,bw,bh);
  const th=a*1.25-.12,sw=.1;
  for(let p=0;p<MW*MH;p++){const d=(th-NZ[p])/sw;const al=clamp(d);const e=al>0&&al<1?Math.sin(al*3.1416):0;
@@ -242,6 +263,7 @@ function frame(now){
   if(i===idx+1)a=sm(.78,1,clamp(p-idx));
   if(i===idx&&idx<4){/* base stays at 1, next draws over it */}
   if(a>0){if(i===idx+1)dissolve(i,a);else drawImg(i,a,clamp(p-i,0,1))}
+ if(SEQ[i]&&!SEQ[i].loading)loadFrames(i);
   SA[i]=a;
  }
  // texts
@@ -256,6 +278,7 @@ function frame(now){
  const g=1-sm(.05,.4,p);ghost.style.opacity=(g*.9).toFixed(3);ghost.style.transform='translate(-50%,calc(-50% - '+(p*26).toFixed(1)+'vh)) scale('+(1+p*.35).toFixed(3)+')';
  // end bar
  const e=sm(.9,.99,p/5*1.0>0?prog:0);end.style.transform='translateY('+((1-e)*100).toFixed(1)+'%)';
+ document.body.classList.toggle('ended',e>.45);
  hint.style.opacity=clamp(1-prog*14).toFixed(2);
  dots.forEach((d,i)=>d.classList.toggle('on',i===idx));
  if(window.__bnavState)__bnavState(prog);
@@ -278,7 +301,7 @@ function frame(now){
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const i=+a.dataset.go;const max=track.offsetHeight-innerHeight;scrollTo({top:max*(i+.35)/5,behavior:'smooth'})}));
 document.querySelectorAll('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();alert('Demo only. Ordering is not live in this preview.')}));
 // load first image, reveal, then the rest in order
-load(0).then(()=>{document.getElementById('load').style.opacity=0;setTimeout(()=>document.getElementById('load').remove(),600);requestAnimationFrame(frame);[1,2,3,4].reduce((p,i)=>p.then(()=>load(i)),Promise.resolve()).then(()=>[0,1,2,3,4].forEach((i,k)=>setTimeout(()=>upgrade(i),k*1200)))});
+load(0).then(()=>{document.getElementById('load').style.opacity=0;setTimeout(()=>document.getElementById('load').remove(),600);requestAnimationFrame(frame);[1,2,3,4].reduce((p,i)=>p.then(()=>load(i)),Promise.resolve()).then(()=>loadFrames(0))});
 })();
 </script>
 <nav id="bnav" aria-label="Sections"><button data-f="0" class="on">Home</button><button data-f="0.3">Menu</button><button data-f="0.55">Story</button><button id="frBtn">Franchise</button><button data-f="0.99">Contact</button></nav>
