@@ -55,7 +55,7 @@ nav a:hover{color:var(--y)}
 #load{position:fixed;inset:0;background:#0c0b0a center/cover no-repeat;z-index:50;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
 #load img{width:150px;height:auto;animation:pu 1.2s infinite alternate}
 @keyframes pu{from{opacity:.4}to{opacity:1}}
-@media(max-width:760px){nav a:not(.cta){display:none}.brand b{font-size:17px}.brand img{height:46px}.sc{bottom:clamp(100px,19vh,170px)}.sc.r{right:auto;left:20px;text-align:left}.sc.r p{margin-left:0}#rail{display:none}}
+@media(max-width:760px){nav a:not(.cta){display:none}.brand b{font-size:17px}.brand img{height:46px}.sc{bottom:clamp(100px,19vh,170px);padding-right:64px}.sc.r{right:auto;left:20px;text-align:left}.sc.r p{margin-left:0}#rail{display:none}#ascr,#snd{left:auto;right:14px}#ascr{bottom:calc(130px + env(safe-area-inset-bottom,0px))}#snd{bottom:calc(76px + env(safe-area-inset-bottom,0px))}#hint{bottom:calc(150px + env(safe-area-inset-bottom,0px));font-size:10px}}
 @media(prefers-reduced-motion:reduce){#hint:after{animation:none}}
 /* loader smoke */
 #load{flex-direction:column}
@@ -123,7 +123,8 @@ nav .ig-l{width:38px;height:38px}
 #end{bottom:0}
 body.ended nav,body.ended #snd,body.ended #ascr,body.ended #hint{opacity:0;pointer-events:none;transition:opacity .35s ease}
 body.ended #stage .sc{opacity:0!important;transition:opacity .35s ease}
-</style></head>
+</style><style id="m-fix">@media(max-width:760px){#ascr{left:auto!important;right:14px!important;bottom:calc(130px + env(safe-area-inset-bottom,0px))!important}#snd{left:auto!important;right:14px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}.sc{padding-right:66px!important}#hint{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}}</style>
+</head>
 <body>
 <div id="load"><div class="lsmoke"><i></i><i></i><i></i><i></i><i></i></div><div class="lin"><img src="a/logo_v2.webp" alt="Smoky Docky"><span>CHARCOAL SHAWARMA</span><div class="lbar"><i></i></div></div></div>
 <style>@media(max-aspect-ratio:21/20){#load{background-image:url(data:image/webp;base64,UklGRjgBAABXRUJQVlA4ICwBAAAwBwCdASoUACQAPxF+tFOsKCSiqqgBgCIJagCdM1mPI2d2jKfoNIHYcZV8ArOkd+Ias8+tDB4s+/5SOhf0NFGo8sAA/ukoJVBKW0DmGL02/rqQhL5c0mw/KoBguf2hw4Aij2C9LUPMTfFyoHFuogO7p+1zmmh+W01BpWdFhHnsetfCrLBvENrtenZsJbB3AWmKXaUMatXdeFzt7mJDO2DnWOASxwPbeUOM5dQurbbQsMnpiw/WzQdQEJh6OjN1s+Zhd/ldP1UTQw8FEcl69T0vaIQcxjiXwVKgCptMEGWL7L68alLzH7zxNvNJMN9zzn4tq7NblVVStDiUOHMrb4y7DgQL7Z4hlpA22HVfRockhvhgfEiOr+tsAM4FEMvxZ6Q1ap7CKfdB/cAAAAA=)}}@media(min-aspect-ratio:21/20){#load{background-image:url(data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADwBQCdASogABIAPxFwr1AsJiQisAgBgCIJaACdMujONKOk6KtAA85DOuoQYHdX+587MgiPQWGnIAD+6QrsyE9BTHuzT3sikuwIh1n+lhnj5pVd/YYikBGd6J2ELH3mp2/LvQdEi0nTGQcIDd41gBtlGWYfog4zxvnTCk9ddLN2Wy4G2hcqzWN6RIl1pSKikAY8lnbft50gmU/LGCr1+oYGi+0Brn5yL6rJhCz3g9vlT5+ks3jx9Xvg9M13Vib8iAMAEVmzdETgMPIeZSvrgKEaswHgAA==)}}#load{filter:none}</style>
