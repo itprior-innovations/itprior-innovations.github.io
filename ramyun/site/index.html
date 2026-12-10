@@ -376,8 +376,7 @@
 <section class="stage simmer-stage" id="simmer">
   <div class="stage-pin">
     <div class="simmer-media" id="simmerMedia" aria-hidden="true">
-      <video muted defaultmuted class="sim-vid sim-p" muted loop playsinline preload="none" poster="assets/video/simmer-p-poster.jpg?v=62" data-src="assets/video/simmer-p.mp4?v=64"></video>
-      <video muted defaultmuted class="sim-vid sim-l" muted loop playsinline preload="none" poster="assets/video/simmer-l-poster.jpg?v=62" data-src="assets/video/simmer-l.mp4?v=64"></video>
+      <canvas class="sim-vid sim-canvas" id="simCanvas" aria-label="Broth simmering, driven by the scroll"></canvas>
       <i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i>
     </div>
     <div class="shade"></div>
@@ -572,6 +571,7 @@
 </a>
 </main>
 
+<script src="../../scrollcam/scrollcam.js"></script>
 <script src="main.js?v=68" defer></script>
 </body>
 </html>

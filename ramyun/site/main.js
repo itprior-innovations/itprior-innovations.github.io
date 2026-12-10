@@ -237,14 +237,10 @@
   /* ---------- simmer ---------- */
   const simmerStage = $('#simmer'), lTare = $('#lTare'), simmerVert = $('#simmerVert');
   const simmerMedia = $('#simmerMedia');
-  const simVids = $$('.sim-vid');
-  const simActive = () => simVids.find(v => getComputedStyle(v).display !== 'none');
-  if (simmerMedia && simVids.length) new IntersectionObserver(es => es.forEach(e => {
-    const v = simActive();
-    simVids.forEach(x => { if (x !== v) x.pause(); });
-    if (!v) return;
-    if (e.isIntersecting && !REDUCED) { if (!v.src) v.src = v.dataset.src; v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
-  }), { threshold: 0.1 }).observe(simmerMedia);
+  /* the simmer is a frame sequence now: the scroll drives the broth, nothing autoplays and
+     nothing seeks an MP4 (which is what stalls on phones). Portrait set loads on phones. */
+  const simCanvas = $('#simCanvas');
+  const simSeq = (simCanvas && window.ScrollCam) ? ScrollCam.seq(simCanvas, 'frames/simmer/manifest.json', { zoom: 1.02 }) : null;
 
   /* ---------- stats counters ---------- */
   const statsSec = $('#stats'), statNums = $$('.stat-num');
@@ -310,6 +306,7 @@
       const p = prog(simmerStage);
       slide(lTare, seg(p, 0.04, 0.3), -30, 0);
       simmerMedia.style.setProperty('--sp', p.toFixed(3));
+      if (simSeq) simSeq.setProgress(p);
       simmerVert.textContent = Math.round(easeOut(p) * 98);
       simmerVert.style.opacity = 0.35 + 0.65 * p;
     }
