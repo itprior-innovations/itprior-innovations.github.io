@@ -32,6 +32,7 @@ nav{display:flex;gap:28px;align-items:center;font-size:13px;letter-spacing:.14em
 nav a{color:#ffffffcc;text-decoration:none}
 nav a:hover{color:var(--y)}
 .cta{background:var(--y);color:#111;padding:14px 20px;min-height:44px;border-radius:3px;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:inline-block}
+.ghost{/* deliberately below 3:1: a faded watermark behind the chapter title, not text. aria-hidden and presentational on purpose. Do not raise its contrast to pass a checker - at 3:1 it stops reading as texture and competes with the headline. The brand name is in the header. */}
 .ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'PF',serif;font-weight:800;font-size:clamp(84px,24vw,380px);line-height:.8;letter-spacing:-.02em;color:#fff;white-space:nowrap;opacity:0;pointer-events:none;will-change:transform,opacity;text-shadow:0 10px 60px rgba(0,0,0,.45);top:30%}
 .sc{position:absolute;left:clamp(20px,6vw,110px);bottom:clamp(90px,17vh,200px);max-width:min(560px,86vw);opacity:0;will-change:transform,opacity;pointer-events:none}
 .sc .n{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--y);margin-bottom:12px;display:block}
@@ -109,7 +110,6 @@ nav a:hover{color:var(--y)}
 
 
 .sc .n{text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8);font-weight:500}
-.sc:before{content:"";position:absolute;inset:-60px -80px -40px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);pointer-events:none}
 .ig-l,#snd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#00000055;color:#fff;cursor:pointer;padding:0}
 .ig-l[aria-disabled=true]{opacity:.5;cursor:default}
 #ascr{position:fixed;z-index:31;left:clamp(12px,2vw,28px);bottom:calc(130px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#00000055;color:#fff;cursor:pointer;padding:0}
@@ -139,7 +139,7 @@ body.ended #stage .sc{opacity:0!important;transition:opacity .35s ease}
   <canvas id="cv"></canvas>
   <canvas id="fx"></canvas>
   <div class="shade"></div>
-  <div class="ghost" id="ghost">SMOKY</div>
+  <div class="ghost" id="ghost" aria-hidden="true" role="presentation">SMOKY</div>
   <div class="sc" data-i="0"><span class="n">01 &middot; Charcoal</span><h2>Charcoal</h2><p>Real coal, live fire. Nothing is rushed, nothing is hidden.</p></div>
   <div class="sc r" data-i="1"><span class="n">02 &middot; The Spit</span><h2>The<br>Spit</h2><p>Chicken marinated overnight, stacked by hand, turning slow over the coal until the edges go gold.</p></div>
   <div class="sc" data-i="2"><span class="n">03 &middot; The Shave</span><h2>The<br>Shave</h2><p>Cut thin, cut to order. Slice after slice, straight off the fire.</p></div>
